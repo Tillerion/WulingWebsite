@@ -1,0 +1,47 @@
+#ledger .signal[hidden],#readingDeck [hidden]{display:none!important}
+#ledger .signal{cursor:pointer}
+#ledger .signal:focus-visible{outline:2px solid #00856b;outline-offset:4px}
+#ledger .description>span,#ledger em{flex:none}
+#ledger em{max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ledger .description:after{content:"↗";color:#00755e;font:600 1.17cqw Arial}
+#readingDeck{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;background:#f8fbfa;color:#112d29;overflow:auto;overscroll-behavior:contain;margin:0;padding:0;font:450 clamp(16px,1.12vw,21px)/1.85 HallOutfit,HallHarmony,sans-serif;text-align:left;white-space:normal;user-select:text}
+#readingDeck::backdrop{background:#eff6f3}
+#readingDeck button{cursor:pointer;color:inherit;background:none;border:none;font:inherit;display:flex;align-items:center;gap:1em;padding:0}
+#readingDeck button:hover,#readingDeck a{color:#00725e}
+#readingDeck header{position:sticky;inset:0 0 auto;height:4em;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#f8fbfaf5;border-bottom:1px solid #cbded8;z-index:2}
+#readingDeck header span,#readingDeck section>small{color:#03725c;font-size:.78em;letter-spacing:.12em;font-weight:600}
+#readingDeck section{position:static;width:min(90vw,64em);margin:5vh auto 10vh;overflow-wrap:anywhere}
+#readingDeck section:has(article):not(:has(.album)){max-width:43em}
+#readingDeck h1{font:700 2.25em/1.32 HallOutfit,HallHarmony,sans-serif;letter-spacing:-.035em;margin:.45em 0 1em}
+#readingDeck article :is(p,pre,ul,ol,blockquote){margin:1em 0}
+#readingDeck article :is(h1,h2,h3,h4,h5){margin:1.7em 0 .55em;font-weight:700;line-height:1.35}
+#readingDeck h2{font-size:1.75em}#readingDeck h3{font-size:1.46em}#readingDeck h4{font-size:1.28em}#readingDeck h5{font-size:1.1em}
+#readingDeck article :is(ol,ul){padding-left:1.4em}
+#readingDeck article code{font:normal .95em/1.6 Consolas,monospace;background:#e6f2ee;padding:.1em .32em;border-radius:.25em}
+#readingDeck pre{padding:1em;overflow:auto;background:#e6f2ee}
+#readingDeck article img{display:block;max-width:100%;height:auto;cursor:zoom-in;margin:1em auto}
+#readingDeck .contents button{padding:1em 0;border-top:1px solid #bfd6cf;width:100%;text-align:left}
+#readingDeck .contents img{width:18%;aspect-ratio:1.75;object-fit:cover}
+#readingDeck .contents span{font-size:.84em;color:#467266;white-space:nowrap;margin-left:auto}
+#readingDeck .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:1em}
+#readingDeck .album button{overflow:hidden}
+#readingDeck .album img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}
+#readingDeck .album button:hover img{transform:scale(1.05)}
+#readingDeck .light{position:fixed;inset:0;background:#0b211f;display:grid;place-items:center;color:white;z-index:4;grid-template-rows:1fr auto;padding:4vh 2vw 2vh}
+#readingDeck .light img{width:100%;height:84vh;object-fit:contain}
+#readingDeck .light>button{position:absolute;right:2%;top:0;font-size:2em;width:1.5em;justify-content:center}
+#readingDeck .light div{display:flex;align-items:center;gap:2em}
+#readingDeck .light button{font-size:1.4em;padding:0 .45em}
+#readingDeck .light button:hover{color:#5be7b8}
+@media(max-width:650px){#readingDeck h1{font-size:1.68em}#readingDeck .contents span{display:none}}
+@media(prefers-reduced-motion:no-preference){body:has(main[data-motion=on]) #readingDeck[open] section{animation:pageLift .46s cubic-bezier(.2,.8,.2,1)}}
+@keyframes pageLift{from{opacity:0;transform:translateY(25px)}}
+#readingDeck :is(button,img){position:static;inset:auto;pointer-events:auto}
+#readingDeck .light>button{position:absolute;inset:0 2% auto auto}
+#readingDeck :is(.album,.contents) img{height:auto}
+#readingDeck article img{width:auto}
+#readingDeck .book{min-height:100%}
+#readingDeck :is(p,li,a){overflow-wrap:anywhere}
+#readingDeck article table{display:block;overflow:auto;max-width:100%}
+#readingDeck article :is(th,td){padding:.4em;border-bottom:1px solid #cbded8}
+#readingDeck .book[inert] img{pointer-events:none}
